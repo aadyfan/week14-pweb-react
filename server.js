@@ -1,5 +1,6 @@
 require('dotenv/config'); // baca .env
 const express = require('express');
+const cors = require('cors');
 const path = require('path');
 const { PrismaClient } = require('@prisma/client'); // library Prisma
 
@@ -7,6 +8,7 @@ const prisma = new PrismaClient(); // objek buat query ke DB
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+app.use(cors({ origin: 'http://localhost:5173' }));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
